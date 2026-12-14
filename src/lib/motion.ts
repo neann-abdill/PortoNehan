@@ -1,46 +1,60 @@
-﻿"use client";
+"use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+let registered = false;
 
-export function useReveal(selector = "[data-reveal]") {
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const elements = gsap.utils.toArray<HTMLElement>(selector);
-    if (reduce) {
-      elements.forEach((el) => {
-        el.style.opacity = "1";
-        el.style.transform = "none";
-      });
-      return;
-    }
-    const ctx = gsap.context(() => {
-      elements.forEach((el) => {
-        gsap.fromTo(
-          el,
-          { autoAlpha: 0, y: 18 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 88%",
-              once: true,
-            },
-          }
-        );
-      });
-    });
-    return () => ctx.revert();
-  }, [selector]);
+export function registerGsap() {
+  if (typeof window === "undefined" || registered) return;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  registered = true;
 }
 
-export function prefersReducedMotion() {
+export const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+export function isCoarsePointer(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+export function smoothScrollTo(hash: string) {
+  const el = document.querySelector(hash);
+  if (!el) return;
+  el.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+export function easeOutExpo(): string {
+  return "expo.out";
+}
+
+/** Refresh trigger positions after fonts and lazy images settle. */
+export function refreshScrollTriggers() {
+  if (typeof window === "undefined") return;
+  ScrollTrigger.refresh();
+}
+
+/** Animate a hairline rule drawing itself when a section arrives. */
+export function drawRule(el: HTMLElement | null) {
+  if (!el || prefersReducedMotion()) return;
+  gsap.from(el, {
+    scaleX: 0,
+    transformOrigin: "left center",
+    duration: 1.2,
+    ease: "expo.inOut",
+    scrollTrigger: { trigger: el, start: "top 92%", once: true },
+  });
+}
+
+export { gsap, ScrollTrigger };
