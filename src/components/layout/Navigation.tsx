@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { navLinks } from "@/data/content";
 import { ArrowUpRight } from "@/components/ui/Doodles";
+import { Logo } from "@/components/ui/Logo";
 import {
   prefersReducedMotion,
   registerGsap,
@@ -112,9 +113,7 @@ export function Navigation() {
           className="group flex items-baseline gap-2"
           aria-label="NEHAN home"
         >
-          <span className="font-display text-lg font-bold uppercase leading-none tracking-[-0.05em] md:text-xl">
-            NEHAN
-          </span>
+          <Logo className="h-5 w-auto md:h-6" />
           <span className="h-1.5 w-1.5 rounded-full bg-paper transition-transform duration-500 group-hover:scale-[2]" />
         </a>
 

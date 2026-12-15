@@ -346,7 +346,7 @@ export function SelectedWorks() {
 
           {/* end panel */}
           <div data-panel className="flex shrink-0 flex-col justify-center lg:w-[26vw]">
-            <p className="kicker text-paper/40">End of the line — 04 / 04</p>
+            <p className="kicker text-paper/40">End of the line — {String(projects.length).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>
             <p className="mt-5 font-serif text-[clamp(2rem,4vw,3.4rem)] italic leading-[0.95] text-paper">
               More experiments are on the way.
             </p>

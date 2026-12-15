@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { prefersReducedMotion, smoothScrollTo, useIsoLayoutEffect } from "@/lib/motion";
 import { ArrowUpRight } from "@/components/ui/Doodles";
+import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
@@ -46,17 +47,13 @@ export function Footer() {
       </div>
 
       <div className="overflow-hidden">
-        <p
+        <div
           data-footer-word
           aria-hidden="true"
-          className="footer-word shell whitespace-nowrap pb-6 text-center font-display text-[clamp(4rem,23.5vw,22rem)] font-bold uppercase leading-[0.76] tracking-[-0.06em] outline-type-paper"
+          className="footer-word shell flex justify-center pb-8 pt-4 text-paper"
         >
-          {Array.from("NEHAN").map((char, index) => (
-            <span key={`${char}-${index}`} style={{ "--i": index } as CSSProperties}>
-              {char}
-            </span>
-          ))}
-        </p>
+          <Logo className="h-auto w-full max-w-[min(92vw,64rem)]" title="NEHAN" />
+        </div>
       </div>
     </footer>
   );

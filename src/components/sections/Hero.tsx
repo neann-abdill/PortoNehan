@@ -17,6 +17,7 @@ import {
 } from "@/lib/motion";
 
 const ticker = [
+  "Anshorussunnah",
   "Uangku",
   "HaloWarga",
   "Personal portfolio",
@@ -288,12 +289,12 @@ export function Hero() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <Image
                     data-hero-photo
-                    src="/images/profile-placeholder.jpg"
-                    alt="Portrait placeholder for Nehan Abdillah. Replace with a personal photograph."
+                    src="/images/nehan-portrait.webp"
+                    alt="Portrait of Nehan Abdillah sitting outdoors at night."
                     fill
                     priority
                     sizes="(max-width: 640px) 70vw, (max-width: 1024px) 45vw, 350px"
-                    className="object-cover"
+                    className="object-cover object-[50%_40%]"
                   />
                 </div>
                 <figcaption className="flex items-center justify-between gap-3 border-t border-ink/15 bg-paper px-3 py-2">

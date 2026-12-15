@@ -1,4 +1,4 @@
-﻿export type Project = {
+export type Project = {
   id: string;
   title: string;
   category: string;
@@ -13,14 +13,26 @@
 
 export const projects: Project[] = [
   {
+    id: "anshorussunnah",
+    title: "Anshorussunnah",
+    category: "Education Platform / Web Application",
+    description:
+      "An integrated learning platform for Pesantren Anshorussunnah Al-Islamy Mantingan. Students and staff can follow memorization progress, academic grades, assignments, exams, and SPP payments in one modern portal.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/images/anshorussunnah-cover.webp",
+    alt: "Anshorussunnah learning platform landing page with the headline Membina Generasi Qurani.",
+    layout: "landscape",
+    focal: "center",
+  },
+  {
     id: "uangku",
-    title: "Uangku",
+    title: "UangKu",
     category: "Personal Finance / Mobile Application",
     description:
       "A personal financial management application focused on recording expenses, organizing spending with category envelopes, keeping notes, and bringing clarity to everyday finances.",
     technologies: ["TypeScript", "React", "Mobile UI"],
-    image: "/images/uangku-cover.jpg",
-    alt: "Placeholder cover image for Uangku, a personal finance application project.",
+    image: "/images/uangku-cover.webp",
+    alt: "UangKu landing page with the headline Setiap rupiah tahu pulang ke mana.",
     layout: "landscape",
     focal: "center",
   },
@@ -46,18 +58,6 @@ export const projects: Project[] = [
     image: "/images/portfolio-cover.jpg",
     alt: "Placeholder cover image for the NEHAN personal portfolio project.",
     layout: "wide",
-    focal: "center",
-  },
-  {
-    id: "additional-project",
-    title: "Additional Project",
-    category: "Placeholder / Editable Entry",
-    description:
-      "An editable placeholder for a future project. Replace this entry in the centralized project data with real details, imagery, and links when available.",
-    technologies: ["Editable"],
-    image: "/images/project-04.jpg",
-    alt: "Placeholder cover image for an additional project entry.",
-    layout: "square",
     focal: "center",
   },
 ];

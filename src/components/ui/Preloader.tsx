@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Logo } from "@/components/ui/Logo";
 import { prefersReducedMotion, useIsoLayoutEffect } from "@/lib/motion";
 
 declare global {
@@ -182,10 +183,11 @@ export function Preloader() {
     >
       <div className="shell w-full">
         <p className="kicker mb-6 text-paper/50">Nehan — Portfolio</p>
-        <div ref={word} className="overflow-hidden">
-          <h1 className="font-display text-[clamp(3.5rem,14vw,11rem)] font-bold uppercase leading-[0.85] tracking-[-0.05em]">
-            NEHAN
-          </h1>
+        <div ref={word} className="overflow-hidden pb-2">
+          <Logo
+            title="NEHAN"
+            className="h-[clamp(3.5rem,14vw,11rem)] w-auto text-paper"
+          />
         </div>
         <div className="mt-10 flex items-center gap-6">
           <div className="relative h-px flex-1 overflow-hidden bg-paper/20">
